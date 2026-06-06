@@ -1,0 +1,49 @@
+{% set name = "cgal_tools" %}
+{% set version = "1.0.0" %}
+
+package:
+  name: {{ name|lower }}
+  version: {{ version }}
+
+source:
+  # ASP: pinned to NeoGeographyToolkit/cgal_tools master @ d79415e.
+  url: https://github.com/NeoGeographyToolkit/cgal_tools/archive/d79415e0def530a3ec624101edff5c3739b74cb6.tar.gz
+  sha256: e3b9341e6d9f532a30ba5a715d27d02f2f71fd77e0859c661f2de985b772e2b6
+
+build:
+  number: 0
+  string: asp_0      # ASP channel marker; bump to re-spin (append-only)
+  skip: true  # [win]
+
+requirements:
+  build:
+    - {{ compiler('c') }}
+    - {{ compiler('cxx') }}
+    - cmake
+    - make
+  host:
+    - cgal
+    - libboost-devel >=1.88.0,<1.89
+    - eigen >=3,<4
+    - gmp
+    - mpfr
+  run:
+    - gmp
+    - mpfr
+
+test:
+  commands:
+    - test -e $PREFIX/bin/fill_holes               # [unix]
+    - test -e $PREFIX/bin/smoothe_mesh             # [unix]
+    - test -e $PREFIX/bin/rm_connected_components  # [unix]
+    - test -e $PREFIX/bin/simplify_mesh            # [unix]
+
+about:
+  home: https://github.com/NeoGeographyToolkit/cgal_tools
+  license: Apache-2.0
+  license_file: LICENSE
+  summary: "CGAL-based mesh utilities (fill_holes, smoothe_mesh, rm_connected_components, simplify_mesh) used by the Ames Stereo Pipeline."
+
+extra:
+  recipe-maintainers:
+    - oleg-alexandrov
