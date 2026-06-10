@@ -11,8 +11,8 @@ source:
   sha256: e3b9341e6d9f532a30ba5a715d27d02f2f71fd77e0859c661f2de985b772e2b6
 
 build:
-  number: 2
-  string: asp_2      # ASP channel marker; bump to re-spin (append-only)
+  number: 3
+  string: asp_3_{{ target_platform | replace("-", "_") }}      # ASP channel marker; bump to re-spin (append-only)
   skip: true  # [win]
 
 requirements:
